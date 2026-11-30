@@ -213,8 +213,8 @@ const buttons = document.querySelectorAll('.tag-btn');
   buttons.forEach(button => {
     button.addEventListener('click', () => {
       // Toggle active class on buttons
-      buttons.forEach(btn => btn.classList.remove('active'));
-      button.classList.add('active');
+      buttons.forEach(btn => btn.ariaPressed = null);
+      button.ariaPressed = "true";
 
       const filterValue = button.getAttribute('data-filter');
 
