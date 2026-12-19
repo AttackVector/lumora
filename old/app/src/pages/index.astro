@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteractiveStreenshots from '../components/InteractiveStreenshots.astro';
+import Hero from '../components/Hero.astro';
+import BlogUpdates from '../components/BlogUpdates.astro';
+import DownloadWidget from '../components/DownloadWidget.astro';
+---
+<style>
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --fg: #1b2330;
+  --muted: #566274;
+  --line: #d8dee8;
+  --ink: #213a63;
+  --ink-deep: #172a4a;
+  --on-ink: #f4f6fa;
+  --accent: #e0a526;
+  --accent-fg: #1b2330;
+  --link: #1f4f9a;
+  --font-display: "Bitter", Georgia, "Times New Roman", serif;
+  --font-body: "Public Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161d; --surface: #1a202a; --fg: #eef1f6; --muted: #9ba6b8; --line: #2a3341;
+    --ink: #1b2f52; --ink-deep: #13223d; --on-ink: #f4f6fa;
+    --accent: #e8b43c; --accent-fg: #1b2330; --link: #8db8f2;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161d; --surface: #1a202a; --fg: #eef1f6; --muted: #9ba6b8; --line: #2a3341;
+  --ink: #1b2f52; --ink-deep: #13223d; --on-ink: #f4f6fa;
+  --accent: #e8b43c; --accent-fg: #1b2330; --link: #8db8f2;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.65; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* sections */
+section { padding-block: 52px; }
+h2 { font-family: var(--font-display); font-size: 31px; font-weight: 700; margin: 0 0 14px; line-height: 1.2; text-wrap: balance; }
+.col { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.lede { margin: 0; max-width: 40em; }
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+
+/* features as a ruled list */
+.feat { margin: 26px 0 0; padding: 0; display: grid; }
+.feat > div { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 32px; padding: 16px 0; border-top: 1px solid var(--line); }
+.feat > div:last-child { border-bottom: 1px solid var(--line); }
+.feat dt { font-family: var(--font-display); font-weight: 700; font-size: 19px; }
+.feat dd { margin: 0; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+body{margin:0}
+</style>
+<BaseLayout title="Lumora™">
+<Hero></Hero>
+
+<section id="about">
+  <div class="col">
+    <h2>What is Lumora™?</h2>
+    <p class="lede">The word lumora means a "gentle glow/radiance". Lumora™ is a stable, easy to use operating system with a configurable desktop. It is made for people who struggle with switching to Linux, and provides a familiar layout with a top bar, and a dock. It runs well on modern workstations, and *some* older hardware.</p>
+  </div>
+</section>
+
+<InteractiveStreenshots></InteractiveStreenshots>
+
+<section id="features" class="band">
+  <div class="col">
+    <h2>Features</h2>
+    <dl class="feat">
+      <div><dt>Familiar desktop</dt><dd>Panels, a dock, and window buttons where you expect them.</dd></div>
+      <div><dt>Snappy</dt><dd>While working, the experience is fast, and snappy, meaning you won't expect a hiccup while you are focused. (your mileage may vary).</dd></div>
+      <div><dt>Stable releases</dt><dd>Based on a world class trusted Linux distro (Ubuntu), which will get 5 years of security updates, and software updates.</dd></div>
+      <div><dt>App/Game Support</dt><dd>Lumora™ comes with WINE, and Steam preinstalled, meaning using your Windows™ apps will be easy. If your Windows™ apps don't work, try searching for Lumora Alternatives! (Office -> LibreOffice)</dd></div>
+      <div><dt>Software included</dt><dd>Firefox, Thunderbird, LibreOffice, plus Bazaar, a software center with thousands of extra apps.</dd></div>
+      <div><dt>Independent and private</dt><dd>Built by a high school Linux enthusiast who wanted a friendlier way into Linux. No tracking, no ads, and no account needed to download.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<DownloadWidget></DownloadWidget>
+
+<BlogUpdates></BlogUpdates>
+
+<section id="support">
+  <div class="col">
+    <h2>Support</h2>
+    <p class="lede">Start with the documentation, then ask in the forum or the chat room. Most questions get an answer within a day. Report bugs in the issue tracker, and search it first in case someone already has.</p>
+  </div>
+</section>
+
+<section id="involved" style="padding-top:0">
+  <div class="col">
+    <h2>Get involved</h2>
+    <p class="lede">You do not need to write code to help. Testing releases, translating, writing documentation and drawing wallpapers all make a difference. Join the discord server to help (https://discord.gg/73hWZujgpW)</p>
+  </div>
+</section>
+
+<section id="funding" class="band">
+  <div class="col">
+    <h2>Funding</h2>
+    <p class="lede">Lumora™ is free. Donations pay for development, better hardware, and a yearly report shows where the money went. Donations will come soon</p>
+  </div>
+</section>
+</BaseLayout>

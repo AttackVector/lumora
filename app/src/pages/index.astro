@@ -4,43 +4,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import InteractiveStreenshots from '../components/InteractiveStreenshots.astro';
 import Hero from '../components/Hero.astro';
 import BlogUpdates from '../components/BlogUpdates.astro';
-import DownloadWidget from '../components/DownloadWidget.astro';
 ---
 <style>
-:root {
-  --bg: #f3f5f8;
-  --surface: #ffffff;
-  --fg: #1b2330;
-  --muted: #566274;
-  --line: #d8dee8;
-  --ink: #213a63;
-  --ink-deep: #172a4a;
-  --on-ink: #f4f6fa;
-  --accent: #e0a526;
-  --accent-fg: #1b2330;
-  --link: #1f4f9a;
-  --font-display: "Bitter", Georgia, "Times New Roman", serif;
-  --font-body: "Public Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", "DejaVu Sans Mono", monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #12161d; --surface: #1a202a; --fg: #eef1f6; --muted: #9ba6b8; --line: #2a3341;
-    --ink: #1b2f52; --ink-deep: #13223d; --on-ink: #f4f6fa;
-    --accent: #e8b43c; --accent-fg: #1b2330; --link: #8db8f2;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #12161d; --surface: #1a202a; --fg: #eef1f6; --muted: #9ba6b8; --line: #2a3341;
-  --ink: #1b2f52; --ink-deep: #13223d; --on-ink: #f4f6fa;
-  --accent: #e8b43c; --accent-fg: #1b2330; --link: #8db8f2;
-  color-scheme: dark;
-}
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.65; }
-a { color: var(--link); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
 /* sections */
@@ -48,7 +14,7 @@ section { padding-block: 52px; }
 h2 { font-family: var(--font-display); font-size: 31px; font-weight: 700; margin: 0 0 14px; line-height: 1.2; text-wrap: balance; }
 .col { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .lede { margin: 0; max-width: 40em; }
-.band { background: var(--surface); border-block: 1px solid var(--line); }
+.band { background: var(--band-bg); border-block: 1px solid var(--line); }
 
 /* features as a ruled list */
 .feat { margin: 26px 0 0; padding: 0; display: grid; }
@@ -85,8 +51,6 @@ body{margin:0}
     </dl>
   </div>
 </section>
-
-<DownloadWidget></DownloadWidget>
 
 <BlogUpdates></BlogUpdates>
 

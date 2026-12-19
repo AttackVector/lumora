@@ -1,0 +1,63 @@
+/* Lumora theme: purple -> orange gradients. Colors, surfaces and type only; layout lives in the components. */
+:root {
+  --bg: #faf7ff;
+  --surface: #ffffff;
+  --fg: #1a1330;
+  --muted: #5d5675;
+  --line: #e6e0f3;
+  --ink: #2a1760;
+  --ink-deep: #160d33;
+  --on-ink: #f7f3ff;
+  --on-ink-soft: #e4dcf5;
+  --on-ink-faint: #bdb3d6;
+  --accent: #f4a03a;
+  --accent-rgb: 244, 160, 58;
+  --accent-fg: #1d1033;
+  --link: #6d3fd1;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(91, 42, 160, .14);
+
+  --grad: linear-gradient(135deg, #9b5cf0 0%, #d98fa0 52%, #fdb95a 100%);
+  --grad-btn: linear-gradient(135deg, #ffc86e 0%, #f6a05f 48%, #e58fa8 100%);
+  --grad-deep: linear-gradient(135deg, #6d28d9 0%, #a23fb0 100%);
+  --hero-bg:
+    radial-gradient(60% 110% at 92% 0%, rgba(253, 185, 90, .42), transparent 62%),
+    radial-gradient(70% 110% at 0% 100%, rgba(155, 92, 240, .55), transparent 65%),
+    linear-gradient(135deg, #1c0f45 0%, #3a1a7a 58%, #5a2a86 100%);
+  --footer-bg: linear-gradient(135deg, #160d33 0%, #2a1458 100%);
+  --band-bg: linear-gradient(180deg, #ffffff 0%, #f6f0ff 100%);
+  --page-glow: radial-gradient(900px 500px at 100% 0%, rgba(253, 185, 90, .10), transparent 70%), radial-gradient(800px 500px at 0% 30%, rgba(155, 92, 240, .08), transparent 70%);
+
+  --font-display: "Sora", "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f0b1a; --surface: #181226; --fg: #f1ecfb; --muted: #a79ec2; --line: #2d2445;
+    --ink: #2a1760; --ink-deep: #0c0816; --accent: #fdb95a; --accent-rgb: 253, 185, 90; --link: #c4a6ff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    --band-bg: linear-gradient(180deg, #181226 0%, #1d1530 100%);
+    --footer-bg: linear-gradient(135deg, #0c0816 0%, #1d1040 100%);
+    --page-glow: radial-gradient(900px 500px at 100% 0%, rgba(253, 185, 90, .06), transparent 70%), radial-gradient(800px 500px at 0% 30%, rgba(155, 92, 240, .12), transparent 70%);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f0b1a; --surface: #181226; --fg: #f1ecfb; --muted: #a79ec2; --line: #2d2445;
+  --ink: #2a1760; --ink-deep: #0c0816; --accent: #fdb95a; --accent-rgb: 253, 185, 90; --link: #c4a6ff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  --band-bg: linear-gradient(180deg, #181226 0%, #1d1530 100%);
+  --footer-bg: linear-gradient(135deg, #0c0816 0%, #1d1040 100%);
+  --page-glow: radial-gradient(900px 500px at 100% 0%, rgba(253, 185, 90, .06), transparent 70%), radial-gradient(800px 500px at 0% 30%, rgba(155, 92, 240, .12), transparent 70%);
+  color-scheme: dark;
+}
+body { background: var(--page-glow), var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { letter-spacing: -.02em; }
+.band { background: var(--band-bg); }
+/* gradient accent bar under section headings (absolutely positioned, so no layout shift) */
+.col > h2 { position: relative; }
+.col > h2::after { content: ""; position: absolute; left: 0; bottom: -9px; width: 48px; height: 4px; border-radius: 4px; background: var(--grad); }
+::selection { background: rgba(155, 92, 240, .3); }
