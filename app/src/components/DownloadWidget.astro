@@ -1,11 +1,4 @@
----
-const { heading = true } = Astro.props;
----
 <style>
-.btn { display: inline-block; padding: 10px 20px; border-radius: 999px; transition: transform .15s, box-shadow .15s, filter .15s; text-decoration: none; font-size: 16.5px; font-weight: 600; border: 2px solid transparent; }
-.btn.solid { background: var(--grad-btn); color: var(--accent-fg); }
-.btn.solid:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(var(--accent-rgb), .35); }
-.rel:hover { border-color: var(--accent); }
 .dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 24px; }
 .rel { border: 1px solid var(--line); background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); transition: transform .2s, border-color .2s; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .rel h3 { margin: 0; font-family: var(--font-display); font-size: 21px; }
@@ -23,7 +16,7 @@ code { font-family: var(--font-mono); font-size: .92em; }
 </style>
 <section id="download" style="margin-bottom: 12px;">
   <div class="col">
-    {heading && <h2>Download</h2>}
+    <h2>Download</h2>
     <p class="lede">Write the image to a USB stick of at least 8 GB or more and try Lumora live before you install it.</p>
     <div class="dl">
       <div class="rel">
